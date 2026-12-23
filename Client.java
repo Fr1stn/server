@@ -6,17 +6,8 @@ import java.io.OutputStream;
 import java.net.Socket;
 import java.util.Scanner;
 
-/**
- * Клиент для лабораторной работы "Инкремент".
- * Подключается к серверу, отправляет числа от 0 до 255,
- * введённые пользователем, и выводит ответ сервера
- * (каждое число, увеличенное на 1).
- */
 public class Client {
     public static void main(String[] args) throws IOException {
-        // Сервер должен быть запущен заранее и слушать порт 8080 на той же машине.
-        // Если сервер работает на другом компьютере, замените "localhost"
-        // на его IP-адрес (как в вашем чате через Radmin VPN).
         try (Socket socket = new Socket("localhost", 8080);
              InputStream inputStream = socket.getInputStream();
              OutputStream outputStream = socket.getOutputStream();
